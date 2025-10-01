@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nialé Admin Dashboard</title>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>Nialé Admin</h2>
+    <a href="#" class="active">Dashboard Home</a>
+    <a href="#artisansSection">Manage Artisans</a>
+    <a href="#productsSection">Manage Products</a>
+    <a href="#ordersSection">View Orders</a>
+    <a href="#paymentsSection">View Payments</a>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="topbar">
+      <h1>Welcome, Admin</h1>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+
+    <!-- Dashboard Stats -->
+    <section class="card-grid">
+      <div class="card">
+        <h3>Total Artisans</h3>
+        <p id="artisanCount">--</p>
+      </div>
+      <div class="card">
+        <h3>Total Products</h3>
+        <p id="productCount">--</p>
+      </div>
+      <div class="card">
+        <h3>Total Orders</h3>
+        <p id="orderCount">--</p>
+      </div>
+      <div class="card">
+        <h3>Total Payments</h3>
+        <p id="paymentCount">--</p>
+      </div> 
+    </section>
+
+    <!-- Artisans Table -->
+    <section id="artisansSection">
+      <h2>Artisans</h2>
+      <div class="table-container">
+        <input type="text" id="searchArtisan" placeholder="Search artisans...">
+        <table id="artisanTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Location</th>
+              <th>Craft</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="artisanTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+    
+    <section id="artisansSection">
+  <h2>Artisans</h2>
+  
+  <!-- New Add Artisan Button -->
+  <button 
+  onclick="window.location.href='addArtisans.html'" 
+    class="add-btn">
+    ➕ Add Artisan
+  </button>
+  
+  <div class="table-container">
+    <input type="text" id="searchArtisan" placeholder="Search artisans...">
+    <table id="artisanTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Location</th>
+          <th>Craft</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="artisanTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+
+    <!-- Products Table -->
+    <section id="productsSection">
+      <h2>Products</h2>
+      <div class="table-container">
+        <input type="text" id="searchProduct" placeholder="Search products...">
+        <table id="productTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Artisan</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Location</th>
+              <th>Bestseller</th>
+            </tr>
+          </thead>
+          <tbody id="productTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Orders Table -->
+    <section id="ordersSection">
+      <h2>Orders</h2>
+      <div class="table-container">
+        <table id="orderTable">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>User</th>
+              <th>Product ID</th>
+              <th>Quantity</th>
+              <th>Price</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Created At</th>
+            </tr>
+          </thead>
+          <tbody id="orderTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Payments Table -->
+    <section id="paymentsSection">
+      <h2>Payments</h2>
+      <div class="table-container">
+        <table id="paymentTable">
+          <thead>
+            <tr>
+              <th>Transaction ID</th>
+              <th>Order ID</th>
+              <th>User ID</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Paid At</th>
+            </tr>
+          </thead>
+          <tbody id="paymentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  
+  <script src="dashboard.js"></script>
+</body>
+</html>

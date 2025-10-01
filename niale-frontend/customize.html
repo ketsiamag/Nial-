@@ -1,0 +1,46 @@
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.3/firebase-firestore.js";
+
+  // Your Firebase config
+  const firebaseConfig = {
+    apiKey: "YOUR_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  // Init
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  // Load product from query params
+  const urlParams = new URLSearchParams(window.location.search);
+  document.getElementById("productName").textContent = urlParams.get("name");
+  document.getElementById("productPrice").textContent = "$" + urlParams.get("price");
+  document.getElementById("productImage").src = urlParams.get("image");
+
+  // Handle form
+  document.getElementById("customizationForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const customization = {
+      productName: urlParams.get("name"),
+      price: urlParams.get("price"),
+      image: urlParams.get("image"),
+      size: document.getElementById("size").value,
+      color: document.getElementById("color").value,
+      request: document.getElementById("customText").value,
+      createdAt: serverTimestamp()
+    };
+
+    try {
+      await addDoc(collection(db, "customizations"), customization);
+      alert("Customization request sent to artisan!");
+    } catch (error) {
+      console.error("Error saving customization:", error);
+      alert("Failed to send customization request.");
+    }
+  });
+</script>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard - Nialé</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>Admin Dashboard</h1>
+
+  <section>
+    <h2>Products</h2>
+    <table border="1" id="products-table">
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Price</th><th>Description</th><th>On Sale</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Add New Product</h2>
+    <form id="add-product-form">
+      <input type="text" name="name" placeholder="Product Name" required />
+      <input type="number" name="price" placeholder="Price" required />
+      <input type="text" name="description" placeholder="Description" required />
+      <label>
+        On Sale: <input type="checkbox" name="onSale" />
+      </label>
+      <button type="submit">Add Product</button>
+    </form>
+  </section>
+
+  <script src="admin.js"></script>
+</body>
+</html>

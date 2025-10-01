@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Artisan</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    form { max-width: 400px; margin: auto; }
+    label { display: block; margin-top: 10px; }
+    input, textarea, button {
+      width: 100%; padding: 8px; margin-top: 5px;
+      border: 1px solid #ccc; border-radius: 4px;
+    }
+    button { background: #333; color: #fff; cursor: pointer; }
+    button:hover { background: #555; }
+    .dashboard-link {
+      display: block;
+      text-align: center;
+      margin: 24px auto 0 auto;
+      font-size: 1rem;
+      color: #2a9d8f;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .dashboard-link:hover {
+      color: #f4a261;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h2>Add New Artisan</h2>
+  <form id="artisanForm">
+    <label>Name</label>
+    <input type="text" id="name" required>
+
+    <label>Location</label>
+    <input type="text" id="location" required>
+
+    <label>Craft</label>
+    <input type="text" id="craft" required>
+
+    <label>Bio</label>
+    <textarea id="bio" required></textarea>
+
+    <label>Quote (optional)</label>
+    <input type="text" id="quote">
+
+    <label>Image URL</label>
+    <input type="url" id="photoURL" required placeholder="Paste image link">
+
+    <button type="submit">Save Artisan</button>
+  </form>
+
+  <p id="status"></p>
+
+  <a href="/admin-dashboard/admin-dashboard/public/dashboard.html" class="dashboard-link">
+    ← Back to Admin Dashboard
+  </a>
+
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore.js";
+
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyAtFMRhtBGg9ZXjguD9rftIgptkCtMbd3I",
+      authDomain: "niale-b67f3.firebaseapp.com",
+      projectId: "niale-b67f3",
+      storageBucket: "niale-b67f3.appspot.com",
+      messagingSenderId: "348888673026",
+      appId: "1:348888673026:web:2e17aa153ed2684751b01b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Handle form submission
+    document.getElementById("artisanForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const location = document.getElementById("location").value;
+      const craft = document.getElementById("craft").value;
+      const bio = document.getElementById("bio").value;
+      const quote = document.getElementById("quote").value;
+      const photoURL = document.getElementById("photoURL").value;
+
+      try {
+        await addDoc(collection(db, "users"), {
+          name, location, craft, bio, quote, photoURL,
+          role: "artisan",
+          createdAt: new Date()
+        });
+        document.getElementById("status").innerText = "✅ Artisan added successfully!";
+        document.getElementById("artisanForm").reset();
+        // Redirect to dashboard after success 
+        setTimeout(() => {
+          window.location.href = "/admin-dashboard/admin-dashboard/public/dashboard.html";
+        }, 1500);
+      } catch (error) {
+        document.getElementById("status").innerText = "❌ Error: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - Nialé</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(120deg, #f4f4f9 70%, #e9ecef 100%);
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px #2a9d8f22;
+      width: 100%;
+      max-width: 370px;
+      margin: 32px 0;
+      border-top: 6px solid #f4a261;
+    }
+
+    .main-title {
+      text-align: center;
+      margin-bottom: 10px;
+      color: #264653;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 18px;
+      color: #f4a261;
+      letter-spacing: 1px;
+      font-size: 22px;
+    }
+
+    label {
+      font-weight: 500;
+      margin-top: 10px;
+      display: block;
+      color: #264653;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 9px;
+      margin-top: 5px;
+      margin-bottom: 13px;
+      border: 1.5px solid #2a9d8f;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #f5f6fa;
+      transition: border 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #f4a261;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      background: #f4a261;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #f4a26122;
+      transition: background 0.3s, color 0.3s;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #2a9d8f;
+      color: #fff;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .login-link a {
+      text-decoration: none;
+      color: #2a9d8f;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .login-link a:hover {
+      color: #e76f51;
+      text-decoration: underline;
+    }
+
+    .eco-section {
+      background: #f4f4f9;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 14px;
+      border: 1px solid #e9ecef;
+    }
+    .eco-section label {
+      margin-bottom: 6px;
+      color: #2a9d8f;
+      font-weight: 600;
+    }
+    .eco-section .note {
+      font-size: 13px;
+      color: #264653;
+      margin-bottom: 6px;
+    }
+
+    .hidden { display: none; }
+
+    @media (max-width: 500px) {
+      .container {
+        max-width: 98vw;
+        padding: 10px 2vw;
+        margin: 12px 0;
+      }
+      .main-title { font-size: 22px; }
+      h2 { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="main-title">Register</div>
+  <h2>Create Your Account</h2>
+  <form id="registerForm">
+    <label for="role">I am registering as:</label>
+    <select id="role" required>
+      <option value="">Select role</option>
+      <option value="buyer">Buyer</option>
+      <option value="artisan">Artisan</option>
+    </select>
+
+    <label for="name">Full Name</label>
+    <input type="text" id="name" required>
+
+    <label for="email">Email Address</label>
+    <input type="email" id="email" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required>
+
+    <label for="phone">Phone Number</label>
+    <input type="tel" id="phone" required>
+
+    <!-- Artisan-only fields -->
+    <div id="artisanFields" class="hidden">
+      <label for="bio">Short Bio</label>
+      <textarea id="bio" rows="3"></textarea>
+
+      <label for="portfolio">Portfolio Link (optional)</label>
+      <input type="url" id="portfolio">
+
+      <div class="eco-section">
+        <label for="ecoFriendly">Are all your products eco-friendly and sustainable?</label>
+        <div class="note">Only eco-friendly and sustainable products are accepted on Nialé.</div>
+        <select id="ecoFriendly">
+          <option value="">Select an option</option>
+          <option value="yes">Yes, all my products are eco-friendly and sustainable</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+    </div>
+
+    <button type="submit">Register</button>
+  </form>
+  <div class="login-link">
+    Already have an account? <a href="login.html">Login here</a>
+  </div>
+</div>
+
+<script>
+  // Show/hide artisan fields
+  const roleSelect = document.getElementById('role');
+  const artisanFields = document.getElementById('artisanFields');
+  roleSelect.addEventListener('change', () => {
+    artisanFields.classList.toggle('hidden', roleSelect.value !== 'artisan');
+  });
+</script>
+
+<script type="module" src="firebase-config.js"></script>
+<script type="module" src="register.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nialé Collections — Works</title>
+
+  <!-- Google font + icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <style>
+    :root{
+      --white:#ffffff; --dark:#1f2937; --muted:#6b7280; --accent:#d4a373;
+      --card-bg:#fff; --shadow: 0 6px 20px rgba(16,24,40,0.08);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',system-ui,Arial; margin:0;background:#faf7f4;color:var(--dark);-webkit-font-smoothing:antialiased;}
+    header{
+      position:fixed;top:0;left:0;right:0;height:72px;background:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 5%;box-shadow:0 1px 6px rgba(0,0,0,0.04);z-index:60;
+    }
+    .logo-container{display:flex;align-items:center;gap:12px;text-decoration:none}
+    .logo-img{height:56px}
+    .logo-text{font-size:1.4rem;font-weight:700;color:var(--dark)}
+    nav{display:flex;gap:1.25rem;align-items:center}
+    nav a{color:var(--dark);text-decoration:none;font-weight:500;padding:8px 0;position:relative}
+    nav a.active{color:var(--accent);font-weight:600}
+    .user-actions{display:flex;gap:0.6rem;align-items:center}
+    .user-actions a{color:var(--dark);text-decoration:none;padding:6px;border-radius:8px;font-size:0.95rem}
+    .cart-count{background:var(--accent);color:#000;padding:0 6px;border-radius:999px;font-weight:700;margin-left:6px;font-size:0.8rem}
+
+    /* Hero */
+    .collections-header{height:46vh;margin-top:72px;background:linear-gradient(rgba(0,0,0,0.22),rgba(0,0,0,0.22)),url('https://res.cloudinary.com/dgi1t9855/image/upload/v1755878721/collbg_azgl3w.jpg') center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:2rem}
+    .collections-header h1{font-size:2.6rem;margin:0 0 .6rem}
+    .collections-header p{margin:0;font-size:1.05rem;opacity:.95}
+
+    /* Filters */
+    .filter-section{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;padding:1.25rem 5%;background:#fff;border-bottom:1px solid rgba(0,0,0,0.03)}
+    .filter-group{display:flex;gap:.5rem;align-items:center}
+    .filter-group select,input{padding:.5rem .6rem;border-radius:8px;border:1px solid #e6e6e6;background:#fff}
+    .btn-small{background:var(--accent);color:#000;border:none;padding:.55rem .8rem;border-radius:8px;cursor:pointer}
+    .btn-outline{background:transparent;border:1px solid #ddd;color:var(--dark)}
+
+    /* Product grid */
+    .product-grid{padding:2rem 5%;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+    .card{background:var(--card-bg);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s ease}
+    .card:hover{transform:translateY(-6px)}
+    .card .card-image{height:260px;background-size:cover;background-position:center}
+    .card .card-content{padding:14px 16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .card h3{margin:0 0 6px;font-size:1.05rem}
+    .card p{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+    .price-rating{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .price{font-weight:700;color:var(--dark)}
+    .rating{font-size:.92rem;color:#b7793a}
+    .customize-btn{margin-top:12px;background:var(--accent);border:none;padding:.6rem .8rem;border-radius:8px;cursor:pointer;font-weight:600}
+
+    .category-tag{position:absolute;left:12px;top:12px;background:rgba(0,0,0,0.6);color:#fff;padding:6px 10px;border-radius:8px;font-size:.75rem}
+
+    /* empty state / loading overlay */
+    .empty-state{padding:2rem;text-align:center;color:var(--muted)}
+    .loading-overlay{position:fixed;inset:0;background:rgba(255,255,255,0.6);display:none;align-items:center;justify-content:center;z-index:90}
+    .spinner{width:48px;height:48px;border-radius:50%;border:5px solid rgba(0,0,0,0.08);border-top-color:var(--accent);animation:spin 1s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* customization modal (simple) */
+    .customization-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;z-index:120}
+    .modal-content{background:#fff;width:920px;max-width:95%;border-radius:12px;padding:18px;display:grid;grid-template-columns:1fr 340px;gap:12px}
+    .modal-header{display:flex;justify-content:space-between;align-items:center}
+    .product-preview img{width:100%;border-radius:8px;object-fit:cover;height:220px}
+    .close-modal{cursor:pointer;font-size:1.6rem}
+
+    /* responsive */
+    @media (max-width:1100px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:700px){.product-grid{grid-template-columns:1fr}.modal-content{grid-template-columns:1fr}.collections-header{height:34vh;padding:1.25rem}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo-container" href="index.html">
+      <img class="logo-img" src="https://res.cloudinary.com/dgi1t9855/image/upload/v1755878735/niale_iiuqgl.png" alt="Nialé logo">
+      <div class="logo-text">Nialé</div>
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="artisans.html">Artisans</a>
+      <a href="collections.html" class="active">Collections</a>
+      <a href="aboutus.html">About</a>
+    </nav>
+
+    <div class="user-actions">
+      <a href="login.html"><i class="fas fa-user"></i></a>
+      <a href="checkout.html"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+    </div>
+  </header>
+
+  <section class="collections-header">
+    <div>
+      <h1>Our Curated Collections</h1>
+      <p>Each piece tells a story of African heritage and craftsmanship</p>
+    </div>
+  </section>
+
+  <div class="filter-section">
+    <div class="filter-group">
+      <label for="category-filter"><i class="fas fa-tags"></i></label>
+      <select id="category-filter">
+        <option value="all">All Categories</option>
+        <option value="pottery">Pottery</option>
+        <option value="wall-art">Wall Art</option>
+        <option value="light-fixtures">Light Fixtures</option>
+        <option value="furniture">Furniture</option>
+        <option value="woven-items">Woven Items</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="price-min"><i class="fas fa-money-bill-wave"></i></label>
+      <input id="price-min" type="number" placeholder="Min" min="0">
+      <input id="price-max" type="number" placeholder="Max" min="0">
+    </div>
+
+    <div class="filter-group">
+      <label for="rating-filter"><i class="fas fa-star"></i></label>
+      <select id="rating-filter">
+        <option value="0">Any</option>
+        <option value="4">4+ Stars</option>
+        <option value="3">3+ Stars</option>
+      </select>
+    </div>
+
+    <button id="apply-filters" class="btn-small">Apply</button>
+    <button id="reset-filters" class="btn-small btn-outline">Reset</button>
+  </div>
+
+  <section id="productGrid" class="product-grid" style="padding-bottom:2.5rem;">
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <h3>No products found</h3>
+      <p>Try resetting filters or check your Firestore products collection.</p>
+      <button id="reset-filters-empty" class="btn-small">Reset</button>
+    </div>
+  </section>
+
+  <!-- Product Comments Modal -->
+  <div id="commentsModal" class="customization-modal" style="z-index:130;display:none;" aria-hidden="true">
+    <div class="modal-content" style="max-width:500px;grid-template-columns:1fr;">
+      <div class="modal-header">
+        <h3 id="comments-product-name">Comments</h3>
+        <span class="close-modal" id="closeCommentsBtn">&times;</span>
+      </div>
+      <div id="comments-list" style="max-height:260px;overflow-y:auto;margin-bottom:16px;"></div>
+      <form id="commentForm" style="margin-top:10px;">
+        <textarea id="commentText" rows="2" style="width:100%;padding:8px;border-radius:8px;border:1px solid #eee" placeholder="Add your comment..."></textarea>
+        <button type="submit" class="btn-small" style="margin-top:8px;">Post Comment</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div></div>
+
+  <!-- Modal (simple customization) -->
+  <div id="customizationModal" class="customization-modal" aria-hidden="true">
+    <div class="modal-content" role="dialog" aria-modal="true">
+      <div>
+        <div class="modal-header">
+          <h3 id="product-preview-name">Product</h3>
+          <span class="close-modal" id="closeModalBtn">&times;</span>
+        </div>
+        <div class="product-preview" style="padding-top:8px;">
+          <img id="product-preview-img" src="" alt="Preview">
+          <p id="product-preview-desc" style="color:var(--muted)"></p>
+        </div>
+      </div>
+
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div><strong>Final price</strong></div>
+          <div id="final-price">KES 0</div>
+        </div>
+        <hr>
+        <div style="margin-top:8px">
+          <label>Personalization (optional)</label>
+          <textarea id="personalization-text" rows="3" style="width:100%;padding:8px;border-radius:8px;border:1px solid #eee"></textarea>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button id="cancel-customization" class="btn-outline">Cancel</button>
+          <button id="add-to-cart-custom" class="btn-small">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="padding:2rem 5%;border-top:1px solid rgba(0,0,0,0.04);margin-top:2rem;background:transparent">
+    <div style="max-width:1100px;margin:0 auto;color:var(--muted)">© 2025 Nialé • Celebrating African creativity</div>
+  </footer>
+
+  <!-- Single self-contained script -->
+  <script type="module">
+    // --- Firebase (embedded config so this file works standalone) ---
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+    import { getFirestore, collection, onSnapshot, query, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAtFMRhtBGg9ZXjguD9rftIgptkCtMbd3I",
+      authDomain: "niale-b67f3.firebaseapp.com",
+      databaseURL: "https://niale-b67f3-default-rtdb.firebaseio.com",
+      projectId: "niale-b67f3",
+      storageBucket: "niale-b67f3.appspot.com",
+      appId: "1:348888673026:web:2e17aa153ed2684751b01b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    // --- UI refs ---
+    const productGrid = document.getElementById('productGrid');
+    const emptyState = document.getElementById('emptyState');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const cartCountEl = document.getElementById('cartCount') || { textContent: '0' };
+    const applyFiltersBtn = document.getElementById('apply-filters');
+    const resetFiltersBtn = document.getElementById('reset-filters');
+    const resetFiltersEmptyBtn = document.getElementById('reset-filters-empty');
+
+    // modal refs
+    const modal = document.getElementById('customizationModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelCustomBtn = document.getElementById('cancel-customization');
+    const addToCartCustomBtn = document.getElementById('add-to-cart-custom');
+    const personalizationText = document.getElementById('personalization-text');
+    const productPreviewImg = document.getElementById('product-preview-img');
+    const productPreviewName = document.getElementById('product-preview-name');
+    const productPreviewDesc = document.getElementById('product-preview-desc');
+    const finalPriceEl = document.getElementById('final-price');
+
+    // filters
+    const categoryFilter = document.getElementById('category-filter');
+    const priceMin = document.getElementById('price-min');
+    const priceMax = document.getElementById('price-max');
+    const ratingFilter = document.getElementById('rating-filter');
+
+    // Comments modal refs
+    const commentsModal = document.getElementById('commentsModal');
+    const closeCommentsBtn = document.getElementById('closeCommentsBtn');
+    const commentsProductName = document.getElementById('comments-product-name');
+    const commentsList = document.getElementById('comments-list');
+    const commentForm = document.getElementById('commentForm');
+    const commentText = document.getElementById('commentText');
+
+    let allProducts = [];
+    let currentUser = null;
+    let activeProduct = null;
+    let activeCommentsProduct = null;
+
+    // auth -> update cart count 
+    onAuthStateChanged(auth, (u) => {
+      currentUser = u || null;
+    
+      updateCartCountFromLocal();
+    });
+
+    function updateCartCountFromLocal(){
+      const ls = JSON.parse(localStorage.getItem('niale_cart') || '[]');
+      const total = ls.reduce((s,i)=> s + (i.quantity || 1), 0);
+      cartCountEl.textContent = total;
+    }
+
+    // --- Products listener (robust: no orderBy) ---
+    function startProductsListener(){
+      loadingOverlay.style.display = 'flex';
+      try {
+        const productsQ = query(collection(db, 'products'));
+        onSnapshot(productsQ, (snapshot) => {
+          allProducts = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+          console.log('Products loaded:', allProducts);
+          renderProducts();
+          loadingOverlay.style.display = 'none';
+        }, (err) => {
+          console.error('Firestore onSnapshot error:', err);
+          showLoadError("Failed to load products: " + (err.message || err));
+          loadingOverlay.style.display = 'none';
+        });
+      } catch(err){
+        console.error('Error starting listener:', err);
+        showLoadError("Error initializing product listener: " + (err.message || err));
+        loadingOverlay.style.display = 'none';
+      }
+    }
+
+    function showLoadError(msg){
+      loadingOverlay.style.display = 'none';
+      productGrid.innerHTML = `
+        <div style="padding:2rem;grid-column:1/-1;color:#b00020;background:#fff;border-radius:10px;box-shadow:var(--shadow)">
+          <strong>Error:</strong> ${escapeHtml(msg)}<br>
+          <small>Open the console (F12) for details.</small>
+        </div>
+      `;
+      console.warn(msg);
+    }
+
+    function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+    // --- Filtering & rendering ---
+    function applyFilters(){
+      const cat = (categoryFilter.value || 'all').toLowerCase();
+      const min = priceMin.value ? Number(priceMin.value) : -Infinity;
+      const max = priceMax.value ? Number(priceMax.value) : Infinity;
+      const minRating = Number(ratingFilter.value || 0);
+
+      return allProducts.filter(p => {
+        const category = (p.category || 'general').toLowerCase();
+        const price = Number(p.price || 0);
+        const rating = Number(p.rating || 0);
+        const catMatch = cat === 'all' ? true : category === cat;
+        const priceMatch = price >= min && price <= max;
+        const ratingMatch = rating >= minRating;
+        return catMatch && priceMatch && ratingMatch;
+      });
+    }
+
+    function renderProducts(){
+      // remove old cards except the empty state
+      productGrid.querySelectorAll('.card').forEach(n=>n.remove());
+
+      const items = applyFilters();
+      if (!items.length){
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+
+      const frag = document.createDocumentFragment();
+      items.forEach(p => frag.appendChild(createProductCard(p)));
+      productGrid.insertBefore(frag, emptyState);
+      attachCustomizeHandlers();
+    }
+
+    // --- Comments Section ---
+    // Load comments from Firestore
+    function loadComments(productId) {
+      commentsList.innerHTML = '<div style="color:#aaa;">Loading comments...</div>';
+      const commentsQ = query(
+        collection(db, 'comments'),
+        where('productID', '==', productId),
+        orderBy('createdAt', 'desc')
+      );
+      onSnapshot(commentsQ, (snapshot) => {
+        if (snapshot.empty) {
+          commentsList.innerHTML = '<div style="color:#aaa;">No comments yet. Be the first!</div>';
+          return;
+        }
+        commentsList.innerHTML = '';
+        snapshot.forEach(doc => {
+          const c = doc.data();
+          const name = c.userName || 'Anonymous';
+          const text = c.text || '';
+          const date = c.createdAt?.toDate ? c.createdAt.toDate().toLocaleDateString() : '';
+          commentsList.innerHTML += `
+            <div style="margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid #eee;">
+              <strong style="color:#2a9d8f;">${name}</strong>
+              <span style="color:#b7793a;font-size:0.92rem;margin-left:8px;">${date}</span>
+              <div style="margin-top:4px;">${escapeHtml(text)}</div>
+            </div>
+          `;
+        });
+      });
+    }
+
+    // Post a new comment
+    commentForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!activeCommentsProduct) return;
+      const text = commentText.value.trim();
+      if (!text) return alert('Please enter a comment.');
+      try {
+        await addDoc(collection(db, 'comments'), {
+          productID: activeCommentsProduct.id,
+          userName: currentUser?.displayName || 'Anonymous',
+          text,
+          createdAt: serverTimestamp()
+        });
+        commentText.value = '';
+      } catch (err) {
+        alert('Failed to post comment.');
+        console.error(err);
+      }
+    });
+
+    // Show comments modal for a product
+    function showCommentsModal(product) {
+      activeCommentsProduct = product;
+      commentsProductName.textContent = product.name || 'Product Comments';
+      commentsModal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+      loadComments(product.id);
+    }
+
+    function closeCommentsModal() {
+      commentsModal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      activeCommentsProduct = null;
+      commentsList.innerHTML = '';
+      commentText.value = '';
+    }
+
+    closeCommentsBtn.addEventListener('click', closeCommentsModal);
+    window.addEventListener('click', (e) => { if (e.target === commentsModal) closeCommentsModal(); });
+
+    // Add "Comments" button to each product card
+    function createProductCard(p){
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.dataset.productId = p.id || '';
+      card.dataset.category = (p.category || 'general');
+      card.dataset.price = p.price || 0;
+      card.dataset.rating = p.rating || 0;
+
+      const imgUrl = (p.imageUrl || p.image || 'https://res.cloudinary.com/dgi1t9855/image/upload/v1755878642/Fabrics_mb2jj2.jpg').trim();
+      const priceKES = Number(p.price || 0).toLocaleString('en-KE');
+      const ratingStars = '⭐'.repeat(Math.round(p.rating || 4)) + '☆'.repeat(5 - Math.round(p.rating || 4));
+
+      card.innerHTML = `
+        ${p.category ? `<span class="category-tag">${escapeHtml((p.category+"").replace('-', ' '))}</span>` : ''}
+        <div class="card-image" style="background-image:url('${imgUrl}')"></div>
+        <div class="card-content">
+          <div>
+            <h3>${escapeHtml(p.name || 'Product')}</h3>
+            <p>${escapeHtml(p.description || p.bio || '')}</p>
+          </div>
+          <div>
+            <div class="price-rating">
+              <span class="price">KES ${priceKES}</span>
+              <span class="rating">${ratingStars} (${(Number(p.rating)||4).toFixed(1)})</span>
+            </div>
+            <button class="customize-btn">Customize & Add to Cart</button>
+            <button class="btn-small" style="margin-top:8px;background:#2a9d8f;color:#fff;" data-comments>Comments</button>
+          </div>
+        </div>
+      `;
+      return card;
+    }
+
+    // --- Modal / customization handlers ---
+    function attachCustomizeHandlers(){
+      document.querySelectorAll('.customize-btn').forEach(btn=>{
+        btn.removeEventListener('click', onCustomizeClick);
+        btn.addEventListener('click', onCustomizeClick);
+      });
+      document.querySelectorAll('[data-comments]').forEach(btn=>{
+        btn.removeEventListener('click', onCommentsClick);
+        btn.addEventListener('click', onCommentsClick);
+      });
+    }
+
+    function onCommentsClick(e){
+      const card = e.target.closest('.card');
+      const productId = card?.dataset?.productId;
+      const product = allProducts.find(x => x.id === productId) || null;
+      if (!product) return alert('Product not found');
+      showCommentsModal(product);
+    }
+
+    function onCustomizeClick(e){
+      const card = e.target.closest('.card');
+      const productId = card?.dataset?.productId;
+      activeProduct = allProducts.find(x => x.id === productId) || null;
+      if (!activeProduct) return alert('Product not found');
+
+      // populate modal
+      productPreviewName.textContent = activeProduct.name || 'Product';
+      productPreviewImg.src = activeProduct.imageUrl || activeProduct.image || '';
+      productPreviewDesc.textContent = activeProduct.description || activeProduct.bio || (activeProduct.artisan ? `By ${activeProduct.artisan}` : '');
+      personalizationText.value = '';
+      const base = Number(activeProduct.price || 0);
+      finalPriceEl.textContent = `KES ${base.toLocaleString('en-KE')}`;
+
+      modal.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(){
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+      activeProduct = null;
+    }
+
+    closeModalBtn?.addEventListener('click', closeModal);
+    cancelCustomBtn?.addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    // personalize changes affect price 
+    personalizationText?.addEventListener('input', () => {
+      if (!activeProduct) return;
+      const base = Number(activeProduct.price || 0);
+      const add = personalizationText.value.trim() ? 200 : 0;
+      finalPriceEl.textContent = `KES ${(base + add).toLocaleString('en-KE')}`;
+    });
+
+    // add to cart 
+    addToCartCustomBtn?.addEventListener('click', async () => {
+      if (!activeProduct) return;
+      const personalization = personalizationText.value.trim() || '';
+      const base = Number(activeProduct.price || 0);
+      const final = Number(finalPriceEl.textContent.replace(/[^0-9]/g,'') || base);
+
+      const cartItem = {
+        userID: currentUser ? currentUser.uid : null,
+        productID: activeProduct.id,
+        productName: activeProduct.name,
+        imageUrl: activeProduct.imageUrl || '',
+        basePrice: base,
+        finalPrice: final,
+        currency: 'KES',
+        quantity: 1,
+        customizations: { personalization },
+        status: 'in_cart',
+        createdAt: serverTimestamp ? serverTimestamp() : Date.now()
+      };
+
+      try {
+        if (currentUser) {
+          // If you have cart collection rules, this will work. Otherwise fallback to localStorage.
+          await addDoc(collection(db, 'cart'), cartItem);
+        } else {
+          const ls = JSON.parse(localStorage.getItem('niale_cart') || '[]');
+          ls.push({ ...cartItem, createdAt: Date.now() });
+          localStorage.setItem('niale_cart', JSON.stringify(ls));
+          updateCartCountFromLocal();
+        }
+        alert('Added to cart');
+        closeModal();
+      } catch(err){
+        console.error('Failed to add to cart:', err);
+        alert('Could not add to cart. See console for details.');
+      }
+    });
+
+    // --- filters buttons ---
+    applyFiltersBtn?.addEventListener('click', renderProducts);
+    resetFiltersBtn?.addEventListener('click', () => {
+      categoryFilter.value = 'all'; priceMin.value=''; priceMax.value=''; ratingFilter.value='0';
+      renderProducts();
+    });
+    resetFiltersEmptyBtn?.addEventListener('click', () => {
+      categoryFilter.value = 'all'; priceMin.value=''; priceMax.value=''; ratingFilter.value='0';
+      renderProducts();
+    });
+
+    // quick mobile menu + header scroll (minimal)
+    (function uiTiny(){
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      const nav = document.querySelector('nav');
+      if(menuBtn) menuBtn.addEventListener('click', ()=> nav.classList.toggle('active'));
+      window.addEventListener('scroll', ()=> {
+        document.querySelector('header').classList.toggle('header-scrolled', window.scrollY > 40);
+      });
+    })();
+
+    // Start up
+    startProductsListener();
+
+  </script>
+</body>
+</html>

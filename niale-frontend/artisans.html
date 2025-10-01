@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Our Artisans | Nialé</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/your-fontawesome-kit.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* Artisan Card Hover Styles */
+    .designer-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease;
+    }
+    .designer-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .designer-image {
+      height: 300px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 15px 15px 0 0;
+    }
+
+    .designer-info {
+      padding: 15px;
+      background: #fff;
+      border-radius: 0 0 15px 15px;
+    }
+
+    /* Quote overlay */
+    .quote-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      font-size: 1rem;
+      line-height: 1.5;
+      font-style: italic;
+    }
+    .designer-card:hover .quote-overlay {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="logo"><strong>Nialé</strong></div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="collections.html">Collections</a>
+      <a href="artisans.html" class="active">Artisans</a>
+      <a href="aboutus.html">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+  </header>
+
+  <!-- Hero -->
+  <section class="section-padding">
+    <div class="container text-center">
+      <h1>Meet Our Artisans</h1>
+      <p>Get to know the talented makers behind each design—real people, real stories, real impact.</p>
+    </div>
+  </section>
+
+  <!-- Artisan Grid -->
+  <section class="section-padding bg-light">
+    <div class="container designers-grid" id="artisansContainer">
+
+      <!-- Dialungana Kiangu -->
+      <div class="designer-card">
+        <div class="designer-image" style="background-image: url('https://res.cloudinary.com/dgi1t9855/image/upload/v1755878701/artisan1_oa7sts.jpg');"></div>
+        <div class="designer-info">
+          <h4>Dialungana Kiangu</h4>
+          <p class="location">Kinshasa, DRC</p>
+          <p class="craft">Master Carpenter</p>
+          <p class="bio">Dialungana hand-carves elegant furniture using reclaimed wood. His work is inspired by traditional Congolese patterns, representing strength, family, and spiritual unity.</p>
+        </div>
+        <div class="quote-overlay">“Every chair I make carries a piece of my village”</div>
+      </div>
+
+      <!-- Wanjiru Mwangi -->
+      <div class="designer-card">
+        <div class="designer-image" style="background-image: url('https://res.cloudinary.com/dgi1t9855/image/upload/v1755879329/artisan3_ripdoo.jpg');"></div>
+        <div class="designer-info">
+          <h4>Wanjiru Mwangi</h4>
+          <p class="location">Nairobi, Kenya</p>
+          <p class="craft">Ceramicist</p>
+          <p class="bio">Wanjiru's clay pottery is a blend of utility and heritage. Her designs reflect Kikuyu symbolism and sustainability, connecting everyday life with ancestral wisdom.</p>
+        </div>
+        <div class="quote-overlay">“Clay is earth. It's where we come from and what we shape our future with”</div>
+      </div>
+
+      <!-- Fatima Zahra -->
+      <div class="designer-card">
+        <div class="designer-image" style="background-image: url('https://res.cloudinary.com/dgi1t9855/image/upload/v1755878704/artisan2_pbwv02.jpg');"></div>
+        <div class="designer-info">
+          <h4>Fatima Zahra</h4>
+          <p class="location">Marrakech, Morocco</p>
+          <p class="craft">Textile Artist</p>
+          <p class="bio">Fatima uses ancestral weaving techniques passed down from Amazigh women. Her colorful fabrics are made with natural dyes and carry blessings woven into each thread.</p>
+        </div>
+        <div class="quote-overlay">“Textiles are a voice for women and for our earth”</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Nialé</h4>
+        <p>Celebrating African creativity through ethically sourced, handcrafted designs.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="artisans.html">Artisans</a></li>
+          <li><a href="aboutus.html">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+        <p><i class="fas fa-phone"></i> +254 700 123456</p>
+        <p><i class="fas fa-envelope"></i> hello@niale.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Nialé. All rights reserved. <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+    </div>
+  </footer>
+
+</body>
+</html>

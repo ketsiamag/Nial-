@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout & Payment - Nialé</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+      background: var(--light, #f8f9fa);
+      margin: 0;
+    }
+    .checkout-header {
+      background: var(--white, #fff);
+      padding: 20px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary, #0c251b);
+      margin-bottom: 38px;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .checkout-header .fa-shopping-bag {
+      color: var(--accent, #d4a373);
+      font-size: 2.3rem;
+      margin-right: 8px;
+    }
+    .back-link {
+      display: block;
+      margin-bottom: 18px;
+      text-align: left;
+      color: var(--primary, #0c251b);
+      font-size: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .back-link:hover {
+      color: var(--accent, #d4a373);
+      text-decoration: underline;
+    }
+    .checkout-container {
+      max-width: 900px;
+      margin: auto;
+      background: var(--white, #fff);
+      border-radius: 16px;
+      box-shadow: 0 2px 18px rgba(45,122,95,0.10);
+      padding: 56px 48px;
+      position: relative;
+    }
+    .cart-list {
+      margin-bottom: 18px;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 1.08rem;
+      color: var(--dark, #212529);
+      gap: 12px;
+    }
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    .cart-details {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+    }
+    .cart-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+      box-shadow: 0 2px 8px #2a9d8f11;
+      background: #f8f9fa;
+    }
+    .cart-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cart-info h4 {
+      margin: 0 0 4px 0;
+      font-size: 1.08rem;
+      color: #264653;
+      font-weight: 600;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .cart-info p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: #6c757d;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .cart-price {
+      font-weight: 600;
+      color: #2a9d8f;
+      font-size: 1.05rem;
+      margin-left: 8px;
+    }
+    .cart-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .remove-btn {
+      background: #e76f51;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .remove-btn:hover {
+      background: #b23a1a;
+    }
+    #total-amount {
+      text-align: right;
+      font-size: 1.25rem;
+      margin: 32px 0 0 0;
+      color: var(--primary, #0c251b);
+      font-weight: 600;
+    }
+    button, .btn {
+      width: 100%;
+      background: var(--primary, #0c251b);
+      color: var(--white, #fff);
+      border: none;
+      padding: 17px 0;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-top: 32px;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px #0c251b22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    button:disabled {
+      background: #bdbdbd;
+      cursor: not-allowed;
+    }
+    #payment-section {
+      margin-top: 44px;
+      padding: 32px;
+      background: var(--light, #f8f9fa);
+      border-radius: 14px;
+      box-shadow: 0 1px 10px rgba(45,122,95,0.08);
+    }
+    h2, h3 {
+      margin: 0 0 22px 0;
+      font-weight: 700;
+      color: var(--primary, #0c251b);
+      letter-spacing: 1px;
+    }
+    .payment-methods {
+      margin-bottom: 18px;
+    }
+    .payment-methods select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--primary, #0c251b);
+      font-size: 1.05rem;
+      background: var(--light, #f8f9fa);
+      margin-bottom: 10px;
+      transition: border 0.2s;
+    }
+    .payment-methods select:focus {
+      border-color: var(--accent, #d4a373);
+      outline: none;
+    }
+    .payment-icons {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .payment-icons img {
+      height: 38px;
+      width: auto;
+      opacity: 0.98;
+      background: var(--white, #fff);
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      padding: 2px;
+    }
+    .secure-pay {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #2a9d8f;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      font-weight: 500;
+      justify-content: center;
+    }
+    /* Spinner animation for payment */
+    .loader {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #2a9d8f;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 8px;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    /* Payment status styling */
+    #payment-status {
+      font-size: 1rem;
+      color: #264653;
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 18px;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 60px;
+    }
+    /* Payment Timeline & Status */
+    #status-timeline {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+    #status-timeline div {
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      transition: 0.3s all;
+      font-size: 1rem;
+    }
+    /* Success message */
+    #success-message {
+      display: none;
+      background: #eafaf1;
+      border: 1.5px solid #2a9d8f;
+      border-radius: 14px;
+      padding: 38px 28px;
+      margin-top: 38px;
+      text-align: center;
+      color: #264653;
+      font-size: 1.18rem;
+      box-shadow: 0 2px 12px #2a9d8f22;
+      position: relative;
+    }
+    #success-message .fa-check-circle {
+      color: #2a9d8f;
+      font-size: 2.6rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    #success-message .thank-you {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #2a9d8f;
+      margin-bottom: 10px;
+    }
+    #success-message .niale-meaning {
+      font-size: 1.08rem;
+      color: #d4a373;
+      margin-bottom: 12px;
+    }
+    #success-message .redirect-msg {
+      font-size: 1rem;
+      color: #264653;
+      margin-top: 14px;
+    }
+    #success-message .btn-back {
+      margin-top: 18px;
+      background: var(--primary, #0c251b);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 28px;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #0c251b22;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #success-message .btn-back:hover {
+      background: var(--accent, #d4a373);
+      color: #212529;
+    }
+    @media (max-width: 900px) {
+      .checkout-container {
+        max-width: 98vw;
+        padding: 24px 4vw;
+      }
+    }
+    @media (max-width: 600px) {
+      .checkout-container {
+        padding: 14px 2vw;
+      }
+      #payment-section {
+        padding: 10px;
+      }
+      #success-message {
+        padding: 14px 4px;
+      }
+      .cart-img { width: 40px; height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="checkout-header">
+    <i class="fas fa-shopping-bag"></i>
+    Nialé Collections
+  </div>
+  <a href="collections.html" class="back-link"><i class="fas fa-arrow-left"></i> Back to Collections</a>
+  <div class="checkout-container">
+    <h2><i class="fas fa-credit-card"></i> Checkout</h2>
+    <div id="cart-items" class="cart-list"></div>
+    <h3 id="total-amount">Total: KSh 0</h3>
+    <button id="place-order-btn"><i class="fas fa-arrow-right"></i> Place Order</button>
+
+    <!-- Payment section (hidden until order is placed) -->
+    <div id="payment-section" style="display:none;">
+      <h2><i class="fas fa-money-check-alt"></i> Complete Payment</h2>
+      <div class="secure-pay">
+        <i class="fas fa-lock"></i> Secure Payment
+      </div>
+      <div class="payment-methods">
+        <div class="payment-icons">
+          <!-- Mpesa -->
+          <img src="https://res.cloudinary.com/dgi1t9855/image/upload/v1756369568/The_new_M-PESA_App_makes_it_easier_to_transact_on_M-PESA__The_new_app_enables_you_to_view_your_M-PESA_balance_in_the_home_screen_Favorites_lets_you_save_your_riyrwb.jpg" alt="Mpesa" title="Mpesa">
+          <!-- Airtel Money -->
+          <img src="https://res.cloudinary.com/dgi1t9855/image/upload/v1756369561/Airtel_Money_Tanzania_Logo_PNG_Vector_AI_Free_Download_i8oopn.jpg" alt="Airtel Money" title="Airtel Money">
+          <!-- Mastercard -->
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="Mastercard" title="Mastercard">
+          <!-- Visa -->
+          <img src="https://res.cloudinary.com/dgi1t9855/image/upload/v1756369150/Visa_logo_png_image_2017_-_Free_Transparent_PNG_Logos_ly1vdp.jpg" alt="Visa" title="Visa">
+          <!-- Credit/Debit Card (generic) -->
+          <img src="https://res.cloudinary.com/dgi1t9855/image/upload/v1756369575/Front_And_Back_Of_Gray_Credit_Card_In_Flat_Design__rpmuma.jpg" alt="Credit/Debit Card" title="Credit/Debit Card">
+         
+        </div>
+        <select id="payment-method">
+          <option value="mpesa">Mpesa</option>
+          <option value="airtel_money">Airtel Money</option>
+          <option value="mastercard">Mastercard</option>
+          <option value="visa">Visa</option>
+          <option value="card">Credit/Debit Card</option>
+      \
+        </select>
+      </div>
+      <button id="pay-btn"><i class="fas fa-paper-plane"></i> Pay Now</button>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message">
+      <i class="fas fa-check-circle"></i>
+      <div class="thank-you">Thank you for your order!</div>
+      <div class="niale-meaning">
+        Nialé means <strong>"Made with Care"</strong>.<br>
+        Every piece is crafted with passion and tradition.
+      </div>
+      <div>Your payment was successful and your order is being processed.</div>
+      <div class="redirect-msg" id="redirect-msg" style="display:none;">
+        <i class="fas fa-arrow-left"></i> Redirecting you back to collections...
+      </div>
+      <button class="btn-back" id="backToCollectionsBtn"><i class="fas fa-arrow-left"></i> Back to Collections</button>
+    </div>
+  </div>
+  <script src="https://kit.fontawesome.com/2c7fc25c36.js" crossorigin="anonymous"></script>
+  <script type="module">
+    // --- Cart logic with remove functionality ---
+    let cart = JSON.parse(localStorage.getItem('niale_cart') || '[]');
+    const cartItemsEl = document.getElementById('cart-items');
+    const totalAmountEl = document.getElementById('total-amount');
+    const placeOrderBtn = document.getElementById('place-order-btn');
+    const paymentSection = document.getElementById('payment-section');
+    const payBtn = document.getElementById('pay-btn');
+    const paymentMethodEl = document.getElementById('payment-method');
+
+    function renderCart(items) {
+      cartItemsEl.innerHTML = '';
+      let totalAmount = 0;
+      if (!items.length) {
+        cartItemsEl.innerHTML = `<div style="text-align:center;color:#aaa;padding:32px 0;">Your cart is empty.</div>`;
+        placeOrderBtn.disabled = true;
+        totalAmountEl.textContent = 'Total: KSh 0';
+        return;
+      }
+      placeOrderBtn.disabled = false;
+      items.forEach((item, idx) => {
+        totalAmount += (item.price || 0) * (item.quantity || 1);
+        cartItemsEl.innerHTML += `
+          <div class="cart-item" data-idx="${idx}">
+            <div class="cart-details">
+              <img src="${item.image || item.imageUrl || 'https://via.placeholder.com/60'}" class="cart-img" alt="${item.name}">
+              <div class="cart-info">
+                <h4>${item.name}</h4>
+                <p>Qty: ${item.quantity || 1}</p>
+              </div>
+              <span class="cart-price">KSh ${(item.price || 0).toLocaleString()}</span>
+            </div>
+            <div class="cart-actions">
+              <button class="remove-btn" title="Remove"><i class="fas fa-trash"></i> Remove</button>
+            </div>
+          </div>
+        `;
+      });
+      totalAmountEl.textContent = `Total: KSh ${totalAmount.toLocaleString()}`;
+      // Attach remove handlers
+      document.querySelectorAll('.remove-btn').forEach((btn, i) => {
+        btn.onclick = function() {
+          cart.splice(i, 1);
+          localStorage.setItem('niale_cart', JSON.stringify(cart));
+          renderCart(cart);
+        };
+      });
+    }
+
+    renderCart(cart);
+
+    // Place order: show payment section
+    placeOrderBtn.addEventListener('click', () => {
+      if (!cart.length) return alert('Cart is empty!');
+      paymentSection.style.display = 'block';
+      placeOrderBtn.disabled = true;
+    });
+
+    // Payment status UI
+    const paymentStatusEl = document.createElement('div');
+    paymentStatusEl.id = 'payment-status';
+    paymentStatusEl.style.display = 'none';
+    paymentStatusEl.innerHTML = `
+      <div id="status-text" style="font-weight:600;"></div>
+      <div id="status-timeline" style="display:flex; gap:10px; margin-top:10px;"></div>
+    `;
+    paymentSection.appendChild(paymentStatusEl);
+
+    function updateTimeline(step) {
+      const steps = ['Pending', 'Processing', 'Completed'];
+      const timelineEl = document.getElementById('status-timeline');
+      timelineEl.innerHTML = '';
+      steps.forEach((s, i) => {
+        const circle = document.createElement('div');
+        circle.innerHTML = `<i class="fas ${i === 0 ? 'fa-hourglass-half' : i === 1 ? 'fa-cogs' : 'fa-check'}"></i> ${s}`;
+        circle.style.padding = '6px 12px';
+        circle.style.borderRadius = '12px';
+        circle.style.border = '1px solid #ccc';
+        circle.style.background = i <= step ? '#2a9d8f' : '#f5f5f5';
+        circle.style.color = i <= step ? '#fff' : '#333';
+        circle.style.fontWeight = i <= step ? '600' : '400';
+        timelineEl.appendChild(circle);
+      });
+    }
+
+    // Mock payment logic
+    payBtn.addEventListener('click', async () => {
+      const method = paymentMethodEl.value;
+      if (!method) return alert('Select a payment method!');
+      paymentStatusEl.style.display = 'block';
+      document.getElementById('status-text').innerHTML = '<i class="fas fa-hourglass-half loader"></i> Payment pending...';
+      updateTimeline(0);
+      await new Promise(res => setTimeout(res, 1000));
+      document.getElementById('status-text').innerHTML = '<i class="fas fa-cogs loader"></i> Processing payment...';
+      updateTimeline(1);
+      await new Promise(res => setTimeout(res, 2000));
+      document.getElementById('status-text').innerHTML = `<i class="fas fa-check-circle"></i> Payment successful!`;
+      updateTimeline(2);
+
+      // Save order (mock)
+      localStorage.removeItem('niale_cart');
+      cart = [];
+      renderCart(cart);
+      placeOrderBtn.disabled = false;
+
+      // Show thank you message and redirect/back
+      document.dispatchEvent(new CustomEvent('paymentSuccess'));
+    });
+
+    // Show success message and optionally redirect after payment
+    function showSuccessMessage(autoRedirect = false) {
+      document.getElementById('success-message').style.display = 'block';
+      document.getElementById('payment-section').style.display = 'none';
+      if (autoRedirect) {
+        document.getElementById('redirect-msg').style.display = 'block';
+        setTimeout(() => {
+          window.location.href = 'collections.html';
+        }, 4500);
+      } else {
+        document.getElementById('redirect-msg').style.display = 'none';
+      }
+    }
+
+    // Listen for custom event from payment
+    document.addEventListener('paymentSuccess', () => showSuccessMessage(false));
+
+    // Manual back to collections
+    document.getElementById('backToCollectionsBtn').onclick = function() {
+      window.location.href = 'collections.html';
+    }
+  </script>
+</body>
+</html>

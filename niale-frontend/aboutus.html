@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Nialé | African Artisan Crafts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <style>
+    :root {
+      --primary: #1b4332;       
+      --secondary: #40916c;     
+      --accent: #d4a373;       
+      --light: #f8f9fa;        
+      --dark: #212529;        
+      --text: #495057;         
+      --white: #ffffff;        
+      --border-radius: 4px;
+      --shadow: 0 2px 10px rgba(0,0,0,0.05);
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      background-color: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      padding: 1.5rem 5%;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      font-weight: 500;
+      color: var(--dark);
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .about-hero {
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      margin-top: 80px;
+      background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://res.cloudinary.com/dgi1t9855/image/upload/v1755878693/aboutbg_widgrc.jpg') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.8rem;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      transition: var(--transition);
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--white);
+      color: var(--white);
+      margin-left: 1rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* Sections */
+    .section-padding {
+      padding: 6rem 5%;
+    }
+
+    .bg-light {
+      background: var(--light);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .section-header p {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Mission Section */
+    .mission-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .mission-content {
+      order: 2;
+    }
+
+    .mission-image {
+      order: 1;
+    }
+
+    .mission-image img {
+      width: 100%;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+
+    /* Values Section */
+    .values-section {
+      background-color: var(--light);
+      padding: 6rem 5%;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .value-card {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .value-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .value-icon {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    /* Team Section */
+    .team-section {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .team-member {
+      text-align: center;
+    }
+
+    .team-member img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 3px solid var(--accent);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: var(--white);
+      padding: 4rem 5% 2rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-section h4 {
+      font-size: 1.2rem;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .footer-section h4::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 2rem;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .footer-section p {
+      margin-bottom: 1rem;
+      opacity: 0.8;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-links a {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .social-links a:hover {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 3rem;
+      margin-top: 3rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem 0;
+        box-shadow: var(--shadow);
+        transform: translateY(-100%);
+        transition: var(--transition);
+      }
+
+      nav.active {
+        transform: translateY(0);
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .mission-section {
+        grid-template-columns: 1fr;
+      }
+
+      .mission-content {
+        order: 1;
+      }
+
+      .mission-image {
+        order: 2;
+      }
+
+      .btn-secondary {
+        margin-left: 0;
+        margin-top: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Nialé</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="artisans.html">Artisans</a>
+      <a href="collections.html">Collections</a>
+      <a href="aboutus.html" class="active">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+  </header>
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="hero-content">
+      <h1>Our Story</h1>
+      <p>Bridging African heritage with modern sustainable design</p>
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section class="section-padding">
+    <div class="mission-section">
+      <div class="mission-content">
+        <h2>Our Mission</h2>
+        <p>Nialé is an eco-conscious interior design platform that merges African heritage with sustainability. We connect artisans and designers with consumers seeking authentic, handcrafted home décor inspired by diverse African cultures.</p>
+        <p>By integrating traditional craftsmanship with modern design, we promote ethical sourcing, eco-friendly materials, and cultural preservation. Our platform serves as a digital space for artisans to showcase their skills, share their portfolios, and reach a global audience.</p>
+        <p>With a growing demand for environmentally responsible and culturally significant designs, Nialé serves as a bridge between tradition and modern aesthetics. We're more than a design platform—we're a movement towards preserving heritage and supporting ethical craftsmanship.</p>
+      </div>
+      <div class="mission-image">
+        <img src="https://res.cloudinary.com/dgi1t9855/image/upload/v1755879837/artisanworkintg_ig3kjy.jpg" alt="African artisans working together">
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values-section">
+    <div class="section-header">
+      <h2>Our Core Values</h2>
+      <p>The principles that guide everything we do</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-hands-helping"></i>
+        </div>
+        <h3>Artisan Empowerment</h3>
+        <p>We provide African artisans with digital tools and market access to showcase their work globally, ensuring fair recognition and compensation.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-leaf"></i>
+        </div>
+        <h3>Sustainability</h3>
+        <p>We champion eco-friendly materials and responsible sourcing to minimize environmental impact while celebrating African creativity.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-archway"></i>
+        </div>
+        <h3>Cultural Preservation</h3>
+        <p>We honor and preserve diverse African artistic traditions by bringing them to contemporary interior spaces worldwide.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon">
+          <i class="fas fa-handshake"></i>
+        </div>
+        <h3>Ethical Commerce</h3>
+        <p>We maintain transparent relationships between artisans and consumers, ensuring fair trade practices throughout our platform.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="section-padding bg-light">
+    <div class="section-header">
+      <h2>Our Impact</h2>
+      <p>How we're making a difference</p>
+    </div>
+    <div class="mission-section">
+      <div class="mission-image">
+        <img src="https://res.cloudinary.com/dgi1t9855/image/upload/v1755878712/artisanhappy_opghvx.jpg" alt="Happy artisan with their work">
+      </div>
+      <div class="mission-content">
+        <h3>Economic Opportunities</h3>
+        <p>Nialé addresses the challenges African artisans face in accessing international markets due to limited digital presence and lack of structured platforms. Our solution provides tools for digital exposure, networking, and e-commerce.</p>
+        
+        <h3>Sustainable Design</h3>
+        <p>We promote sustainable interior design by encouraging the use of upcycled, locally sourced, and eco-friendly materials. Our platform educates consumers on the environmental benefits of African-inspired home décor.</p>
+        
+        <h3>Cultural Education</h3>
+        <p>We help consumers understand the cultural significance behind each handcrafted piece, creating deeper appreciation for African artistic traditions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section-padding">
+    <div class="section-header">
+      <h2>Meet Our Founder</h2>
+      <p>The vision behind Nialé</p>
+    </div>
+    <div class="team-section">
+      <div class="team-grid">
+        <div class="team-member">
+          <img src="images/ketsia.jpg" alt="Ketsia Mageni N'Simire">
+          <h3>Ketsia Mageni N'Simire</h3>
+          <p>Founder & CEO</p>
+          <p>As a passionate advocate for African craftsmanship and sustainable design, Ketsia created Nialé to bridge the gap between talented artisans and global markets while preserving cultural heritage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="section-padding bg-light" style="text-align: center;">
+    <h2>Join Our Movement</h2>
+    <p style="max-width: 600px; margin: 1rem auto 2rem;">Whether you're an artisan looking to showcase your work or a design enthusiast seeking authentic pieces, we'd love to connect with you.</p>
+    <a href="artisans.html" class="btn">For Artisans</a>
+    <a href="collections.html" class="btn btn-secondary" style="color: var(--primary); border-color: var(--primary);">For Customers</a>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>Nialé</h4>
+        <p>An eco-conscious interior design platform merging African heritage with sustainability.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="collections.html">Collections</a></li>
+          <li><a href="artisans.html">Artisans</a></li>
+          <li><a href="aboutus.html">Our Story</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</p>
+        <p><i class="fas fa-phone"></i> +254 700 123456</p>
+        <p><i class="fas fa-envelope"></i> hello@niale.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Nialé. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const nav = document.querySelector('nav');
+    
+    menuBtn.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+[debug] [2025-07-22T11:21:40.474Z] ----------------------------------------------------------------------
+[debug] [2025-07-22T11:21:40.478Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\ADMIN\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init
+[debug] [2025-07-22T11:21:40.478Z] CLI Version:   14.11.0
+[debug] [2025-07-22T11:21:40.479Z] Platform:      win32
+[debug] [2025-07-22T11:21:40.479Z] Node Version:  v22.15.0
+[debug] [2025-07-22T11:21:40.481Z] Time:          Tue Jul 22 2025 14:21:40 GMT+0300 (East Africa Time)
+[debug] [2025-07-22T11:21:40.482Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-07-22T11:21:40.494Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-07-22T11:21:40.494Z] > authorizing via signed-in user (mageniketsia@gmail.com)
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\ADMIN\OneDrive\Documents\Nialé\niale-backend
+
